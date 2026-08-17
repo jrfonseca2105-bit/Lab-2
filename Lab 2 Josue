@@ -1,0 +1,198 @@
+#include <string>
+#include <iostream>
+
+// ======================================================
+// ============      CLASE BASE: Empleado    ============
+// ======================================================
+class Empleado
+{
+private:
+    std::string nombre;
+    std::string area;
+
+public:
+    // Funcionalidad: construye un Empleado con nombre y area
+    // Entrada: nombre (string), area (string)
+    // Salida: objeto Empleado inicializado
+    Empleado(std::string nombre, std::string area);
+
+    // Funcionalidad: obtiene el nombre del empleado
+    // Entrada: ninguna
+    // Salida: nombre (string)
+    std::string getNombre() const;
+
+    // Funcionalidad: obtiene el area del empleado
+    // Entrada: ninguna
+    // Salida: area (string)
+    std::string getArea() const;
+
+    // Funcionalidad: cambia el area del empleado de forma controlada
+    // Entrada: nuevaArea (string)
+    // Salida: ninguna (modifica el atributo privado area)
+    void setArea(std::string nuevaArea);
+
+    // Funcionalidad: imprime nombre y area del empleado
+    // Entrada: ninguna
+    // Salida: texto impreso en consola
+    void mostrarInformacion() const;
+
+    // Funcionalidad: define la tarea general de un empleado;
+    // las clases hijas la sobrescriben con su propio comportamiento
+    // Entrada: ninguna
+    // Salida: texto impreso en consola
+    virtual void trabajar() const;
+
+    // Destructor virtual: obligatorio cuando se usa Empleado*
+    // para apuntar a objetos de clases hijas
+    virtual ~Empleado() = default;
+};
+
+Empleado::Empleado(std::string nombre, std::string area)
+    : nombre(nombre), area(area)
+{
+}
+
+std::string Empleado::getNombre() const
+{
+    return nombre;
+}
+
+std::string Empleado::getArea() const
+{
+    return area;
+}
+
+void Empleado::setArea(std::string nuevaArea)
+{
+    if (!nuevaArea.empty())
+    {
+        area = nuevaArea;
+    }
+}
+
+void Empleado::mostrarInformacion() const
+{
+    std::cout << "Nombre: " << nombre
+               << " | Area: " << area << "\n";
+}
+
+void Empleado::trabajar() const
+{
+    std::cout << getNombre()
+               << " esta realizando una tarea general.\n";
+}
+
+// ======================================================
+// ============   CLASE HIJA: Desarrollador   ============
+// ======================================================
+class Desarrollador : public Empleado
+{
+private:
+    std::string lenguajePrincipal;
+
+public:
+    // Funcionalidad: construye un Desarrollador
+    // Entrada: nombre (string), lenguajePrincipal (string)
+    // Salida: objeto Desarrollador inicializado
+    Desarrollador(std::string nombre, std::string lenguajePrincipal);
+
+    // Funcionalidad: version propia del trabajo de un Desarrollador
+    // Entrada: ninguna
+    // Salida: texto impreso en consola
+    void trabajar() const override;
+};
+
+Desarrollador::Desarrollador(
+    std::string nombre,
+    std::string lenguajePrincipal
+) : Empleado(nombre, "Desarrollo"),
+    lenguajePrincipal(lenguajePrincipal)
+{
+}
+
+void Desarrollador::trabajar() const
+{
+    std::cout << getNombre()
+               << " esta programando en "
+               << lenguajePrincipal << ".\n";
+}
+
+// ======================================================
+// ============   CLASE HIJA: TecnicoSoporte  ============
+// ======================================================
+class TecnicoSoporte : public Empleado
+{
+public:
+    // Funcionalidad: construye un TecnicoSoporte
+    // Entrada: nombre (string)
+    // Salida: objeto TecnicoSoporte inicializado
+    TecnicoSoporte(std::string nombre);
+
+    // Funcionalidad: version propia del trabajo de un TecnicoSoporte
+    // Entrada: ninguna
+    // Salida: texto impreso en consola
+    void trabajar() const override;
+};
+
+TecnicoSoporte::TecnicoSoporte(std::string nombre)
+    : Empleado(nombre, "Soporte")
+{
+}
+
+void TecnicoSoporte::trabajar() const
+{
+    std::cout << getNombre()
+               << " esta resolviendo un incidente tecnico.\n";
+}
+
+// ======================================================
+// ============   CLASE HIJA: Administrador   ============
+// ======================================================
+class Administrador : public Empleado
+{
+public:
+    // Funcionalidad: construye un Administrador
+    // Entrada: nombre (string)
+    // Salida: objeto Administrador inicializado
+    Administrador(std::string nombre);
+
+    // Funcionalidad: version propia del trabajo de un Administrador
+    // Entrada: ninguna
+    // Salida: texto impreso en consola
+    void trabajar() const override;
+};
+
+Administrador::Administrador(std::string nombre)
+    : Empleado(nombre, "Administracion")
+{
+}
+
+void Administrador::trabajar() const
+{
+    std::cout << getNombre()
+               << " esta coordinando las tareas del equipo.\n";
+}
+
+// ======================================================
+// ======================   main   =======================
+// ======================================================
+int main()
+{
+    Desarrollador desarrollador("Ana", "C++");
+    TecnicoSoporte tecnico("Carlos");
+    Administrador administrador("Sofia");
+
+    Empleado* equipo[] = {
+        &desarrollador,
+        &tecnico,
+        &administrador
+    };
+
+    for (Empleado* empleado : equipo)
+    {
+        empleado->mostrarInformacion();
+        empleado->trabajar();
+    }
+
+    return 0;
+}
